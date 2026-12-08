@@ -1,42 +1,35 @@
 # Gestionnaire de Budget Personnel (Java)
 
-## Contexte du projet
-Ce projet a été réalisé dans le cadre du module **Culture Numérique 3** (Cycle Ingénieur 2A - EPF Campus de Cachan) afin d'appliquer les principes de gestion de versions avec Git et GitHub sur un projet orienté objet en Java.
+## 1. Contexte du projet
+Ce projet a été réalisé dans le cadre du module **Culture Numérique 3** (Cycle Ingénieur 2A — EPF Campus de Cachan). Il vise à mettre en pratique la gestion de versions décentralisée avec Git et GitHub tout au long du cycle de développement d'une application logicielle.
 
-## Architecture des sources (`src/`)
-- `src/Transaction.java` : Modèle représentant une opération financière (revenu ou dépense).
-- `src/BudgetManager.java` : Logique métier de stockage en mémoire et calcul des totaux et du solde.
-- `src/StorageManager.java` : Persistance des données par lecture et écriture dans un fichier CSV local (`transactions.csv`).
-- `src/Main.java` : Interface console interactive permettant de piloter l'application.
+## 2. Objectifs
+- Concevoir une application autonome permettant de suivre ses finances personnelles (revenus, dépenses et solde) depuis un terminal.
+- Structurer le code selon les principes de la Programmation Orientée Objet (séparation entre modèle, logique métier, persistance et interface utilisateur).
+- Suivre l'évolution du projet avec Git (commits atomiques, fichier `.gitignore`, documentation claire et publication d'une version figée).
 
-## Comment ouvrir et exécuter le projet
+## 3. Fonctionnalités réalisées
+- **Ajout d'opérations financières :** enregistrement de revenus et de dépenses avec montant, catégorie et description.
+- **Calcul automatique du bilan :** affichage en temps réel du total des revenus, du total des dépenses et du solde net.
+- **Consultation de l'historique :** affichage formaté de l'ensemble des transactions enregistrées.
+- **Persistance locale :** sauvegarde automatique des opérations dans un fichier `transactions.csv` et rechargement automatique au lancement du programme.
+- **Contrôle des saisies :** gestion des erreurs de format numérique et blocage des montants négatifs ou nuls.
 
-### Méthode 1 : Depuis un terminal (ligne de commande)
-1. Cloner le dépôt :
-   ```bash
-   git clone [https://github.com/teillolhugo9-a11y/Gestionnaire-budget-Java-.git](https://github.com/teillolhugo9-a11y/Gestionnaire-budget-Java-.git)
-   cd Gestionnaire-budget-Java-
+## 4. Technologies utilisées
+- **Langage :** Java (JDK — Programmation Orientée Objet, collections `ArrayList`, entrées/sorties `java.io`).
+- **Stockage des données :** Fichier texte structuré au format CSV (`transactions.csv`).
+- **Gestion de versions et hébergement :** Git (Git Bash) et GitHub (dépôt public, `README.md`, `.gitignore`, Release `v1.0`).
+- **Environnements de développement :** Apache NetBeans IDE et GitHub Codespaces.
 
+## 5. Architecture des sources (`src/`) et exécution
+- `src/Transaction.java` : Modèle de données d'une transaction.
+- `src/BudgetManager.java` :  calcul du bilan.
+- `src/StorageManager.java` : Lecture et écriture dans `transactions.csv`.
+- `src/Main.java` : Menu console interactif.
+
+### Commandes d'exécution
+```bash
+git clone [https://github.com/teillolhugo9-a11y/Gestionnaire-budget-Java-.git](https://github.com/teillolhugo9-a11y/Gestionnaire-budget-Java-.git)
+cd Gestionnaire-budget-Java-
 javac src/*.java
-
-
-mkdir -p src
-git mv *.java src/ 2>/dev/null || true
-
-cat << 'EOF' > README.md
-# Gestionnaire de Budget Personnel (Java)
-
-## Contexte du projet
-Ce projet a ete realise dans le cadre du module Culture Numerique 3 (Cycle Ingenieur 2A - EPF Campus de Cachan) afin d'appliquer les principes de gestion de versions avec Git et GitHub sur un projet oriente objet en Java.
-
-## Architecture des sources (src/)
-- src/Transaction.java : Modele representant une operation financiere (revenu ou depense).
-- src/BudgetManager.java : Logique metier de stockage en memoire et calcul des totaux et du solde.
-- src/StorageManager.java : Persistance des donnees par lecture et ecriture dans un fichier CSV local (transactions.csv).
-- src/Main.java : Interface console interactive permettant de piloter l'application.
-
-## Comment ouvrir et executer le projet
-1. Cloner le depot : git clone [https://github.com/teillolhugo9-a11y/Gestionnaire-budget-Java-.git](https://github.com/teillolhugo9-a11y/Gestionnaire-budget-Java-.git)
-2. Se placer dans le dossier : cd Gestionnaire-budget-Java-
-3. Compiler les sources : javac src/*.java
-4. Lancer le programme : java -cp src Main
+java -cp src Main
